@@ -100,8 +100,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// 메뉴 항목용 SF Symbol 아이콘.
+    /// macOS 27부터 NSMenuItem에 SF Symbol 이미지를 그대로 넣으면 표시되지 않는다.
+    /// 심볼을 고정 크기 비트맵으로 직접 그린 NSImage로 바꿔서 넘긴다.
     private func menuSymbol(_ name: String) -> NSImage? {
-        NSImage(systemSymbolName: name, accessibilityDescription: nil)
+        guard let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 13, weight: .regular)) else { return nil }
+        let size = NSSize(width: 16, height: 16)
+        let image = NSImage(size: size, flipped: false) { rect in
+            let s = symbol.size
+            let origin = NSPoint(x: (rect.width - s.width) / 2, y: (rect.height - s.height) / 2)
+            symbol.draw(in: NSRect(origin: origin, size: s))
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 
     // MARK: - Actions
