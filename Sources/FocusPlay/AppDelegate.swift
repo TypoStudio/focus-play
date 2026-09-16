@@ -24,6 +24,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .dropFirst()
             .sink { [weak self] _ in self?.registerManualHotKey() }
             .store(in: &cancellables)
+
+        if UpdateService.autoCheckEnabled {
+            Task {
+                if let info = await UpdateService.checkForUpdate() {
+                    showUpdateAlert(info: info)
+                }
+            }
+        }
     }
 
     private func registerManualHotKey() {
@@ -89,6 +97,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsItem.image = menuSymbol("gearshape")
         menu.addItem(settingsItem)
 
+        let updateItem = NSMenuItem(title: L("menu.check_updates"), action: #selector(checkForUpdates), keyEquivalent: "")
+        updateItem.target = self
+        updateItem.image = menuSymbol("arrow.triangle.2.circlepath")
+        menu.addItem(updateItem)
+
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(title: L("menu.quit"), action: #selector(quit), keyEquivalent: "q")
@@ -133,6 +146,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             settingsController = SettingsWindowController(controller: controller, hotKeyStore: hotKeyStore)
         }
         settingsController?.show()
+    }
+
+    @objc private func checkForUpdates() {
+        Task {
+            if let info = await UpdateService.checkForUpdate() {
+                showUpdateAlert(info: info)
+            } else {
+                showUpToDateAlert()
+            }
+        }
     }
 
     @objc private func quit() {

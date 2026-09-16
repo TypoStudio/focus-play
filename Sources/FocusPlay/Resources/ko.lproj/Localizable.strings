@@ -9,3 +9,17 @@
 "settings.recording" = "키 입력…";
 "settings.tab_general" = "일반";
 "settings.tab_about" = "정보";
+"menu.check_updates" = "업데이트 확인…";
+"settings.auto_check_updates" = "자동으로 업데이트 확인";
+"update.available_title" = "업데이트 가능";
+"update.available_msg" = "새 버전 %@ 을(를) 사용할 수 있습니다.";
+"update.install" = "설치 후 재시작";
+"update.download" = "다운로드";
+"update.later" = "나중에";
+"update.up_to_date" = "최신 버전입니다.";
+"update.installing_title" = "업데이트 설치 중…";
+"update.downloading" = "%@ 다운로드 중…";
+"update.installing" = "%@ 설치 중…";
+"update.failed" = "업데이트 실패";
+"update.download_manually" = "직접 다운로드";
+"update.ok" = "확인";

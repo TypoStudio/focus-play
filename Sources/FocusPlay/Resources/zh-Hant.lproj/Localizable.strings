@@ -9,3 +9,17 @@
 "settings.recording" = "請按快捷鍵…";
 "settings.tab_general" = "一般";
 "settings.tab_about" = "關於";
+"menu.check_updates" = "檢查更新…";
+"settings.auto_check_updates" = "自動檢查更新";
+"update.available_title" = "有可用更新";
+"update.available_msg" = "新版本 %@ 已推出。";
+"update.install" = "安裝並重新啟動";
+"update.download" = "下載";
+"update.later" = "稍後";
+"update.up_to_date" = "已是最新版本。";
+"update.installing_title" = "正在安裝更新…";
+"update.downloading" = "正在下載 %@…";
+"update.installing" = "正在安裝 %@…";
+"update.failed" = "更新失敗";
+"update.download_manually" = "手動下載";
+"update.ok" = "好";

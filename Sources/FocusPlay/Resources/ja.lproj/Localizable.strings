@@ -9,3 +9,17 @@
 "settings.recording" = "キーを入力…";
 "settings.tab_general" = "一般";
 "settings.tab_about" = "情報";
+"menu.check_updates" = "アップデートを確認…";
+"settings.auto_check_updates" = "自動的にアップデートを確認";
+"update.available_title" = "アップデートがあります";
+"update.available_msg" = "新しいバージョン %@ が利用できます。";
+"update.install" = "インストールして再起動";
+"update.download" = "ダウンロード";
+"update.later" = "後で";
+"update.up_to_date" = "最新のバージョンです。";
+"update.installing_title" = "アップデートをインストール中…";
+"update.downloading" = "%@ をダウンロード中…";
+"update.installing" = "%@ をインストール中…";
+"update.failed" = "アップデートに失敗しました";
+"update.download_manually" = "手動でダウンロード";
+"update.ok" = "OK";

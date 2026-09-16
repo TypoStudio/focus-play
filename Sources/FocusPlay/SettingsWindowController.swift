@@ -9,7 +9,7 @@ import SwiftUI
 final class SettingsWindowController: NSObject, NSToolbarDelegate {
     private static let generalID = NSToolbarItem.Identifier("general")
     private static let aboutID = NSToolbarItem.Identifier("about")
-    private static let contentSize = NSSize(width: 360, height: 220)
+    private static let contentSize = NSSize(width: 360, height: 260)
 
     private let window: NSWindow
     private let container = NSView()

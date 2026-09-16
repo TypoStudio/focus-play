@@ -9,3 +9,17 @@
 "settings.recording" = "Type shortcut…";
 "settings.tab_general" = "General";
 "settings.tab_about" = "About";
+"menu.check_updates" = "Check for Updates…";
+"settings.auto_check_updates" = "Check for updates automatically";
+"update.available_title" = "Update Available";
+"update.available_msg" = "A new version %@ is available.";
+"update.install" = "Install and Restart";
+"update.download" = "Download";
+"update.later" = "Later";
+"update.up_to_date" = "You're up to date.";
+"update.installing_title" = "Installing Update…";
+"update.downloading" = "Downloading %@…";
+"update.installing" = "Installing %@…";
+"update.failed" = "Update Failed";
+"update.download_manually" = "Download Manually";
+"update.ok" = "OK";

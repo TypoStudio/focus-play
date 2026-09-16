@@ -10,6 +10,7 @@ struct GeneralSettingsView: View {
     @ObservedObject var hotKeyStore: HotKeyStore
     @StateObject private var recorder = ShortcutRecorder()
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var autoCheckUpdates = UpdateService.autoCheckEnabled
 
     var body: some View {
         Form {
@@ -31,6 +32,11 @@ struct GeneralSettingsView: View {
                 set: { setLaunchAtLogin($0) }
             ))
 
+            Toggle(L("settings.auto_check_updates"), isOn: Binding(
+                get: { autoCheckUpdates },
+                set: { autoCheckUpdates = $0; UpdateService.autoCheckEnabled = $0 }
+            ))
+
             LabeledContent(L("settings.manual_hotkey")) {
                 Button(recorder.isRecording ? L("settings.recording") : hotKeyStore.shortcut.display) {
                     recorder.toggle()
@@ -38,7 +44,7 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 360, height: 220)
+        .frame(width: 360, height: 260)
         .onAppear { recorder.onCapture = { hotKeyStore.shortcut = $0 } }
         .onDisappear { recorder.stop() }
     }
@@ -93,7 +99,7 @@ struct AboutView: View {
             }
         }
         .padding()
-        .frame(width: 360, height: 220)
+        .frame(width: 360, height: 260)
     }
 
     private func imageLink(_ name: String, url: URL) -> some View {

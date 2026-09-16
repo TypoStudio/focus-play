@@ -9,3 +9,17 @@
 "settings.recording" = "शॉर्टकट दबाएँ…";
 "settings.tab_general" = "सामान्य";
 "settings.tab_about" = "परिचय";
+"menu.check_updates" = "अपडेट जाँचें…";
+"settings.auto_check_updates" = "अपडेट स्वचालित रूप से जाँचें";
+"update.available_title" = "अपडेट उपलब्ध है";
+"update.available_msg" = "नया संस्करण %@ उपलब्ध है।";
+"update.install" = "इंस्टॉल करके पुनः आरंभ करें";
+"update.download" = "डाउनलोड";
+"update.later" = "बाद में";
+"update.up_to_date" = "आपका ऐप अद्यतित है।";
+"update.installing_title" = "अपडेट इंस्टॉल हो रहा है…";
+"update.downloading" = "%@ डाउनलोड हो रहा है…";
+"update.installing" = "%@ इंस्टॉल हो रहा है…";
+"update.failed" = "अपडेट विफल";
+"update.download_manually" = "मैन्युअल रूप से डाउनलोड करें";
+"update.ok" = "ठीक है";

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP="build/FocusPlay.app"
-VERSION="${1:-1.0.4}"
+VERSION="${1:-1.1.0}"
 DMG="build/FocusPlay-${VERSION}.dmg"
 
 # 빌드 번호: 빌드할 때마다 단조 증가(CFBundleVersion). 마케팅 버전(CFBundleShortVersionString)과 별개.

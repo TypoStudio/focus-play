@@ -9,3 +9,17 @@
 "settings.recording" = "Pulsa atajo…";
 "settings.tab_general" = "General";
 "settings.tab_about" = "Acerca de";
+"menu.check_updates" = "Buscar actualizaciones…";
+"settings.auto_check_updates" = "Buscar actualizaciones automáticamente";
+"update.available_title" = "Actualización disponible";
+"update.available_msg" = "Hay una nueva versión %@ disponible.";
+"update.install" = "Instalar y reiniciar";
+"update.download" = "Descargar";
+"update.later" = "Más tarde";
+"update.up_to_date" = "Estás al día.";
+"update.installing_title" = "Instalando actualización…";
+"update.downloading" = "Descargando %@…";
+"update.installing" = "Instalando %@…";
+"update.failed" = "Error al actualizar";
+"update.download_manually" = "Descargar manualmente";
+"update.ok" = "OK";
