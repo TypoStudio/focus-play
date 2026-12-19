@@ -33,9 +33,27 @@ enum FullscreenDetector {
         guard let infoList = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] else {
             return scan
         }
+        let fsSpaces = nativeFullscreenSpaces()
 
         for screen in NSScreen.screens {
             guard let displayID = screen.displayID else { continue }
+
+            // 1) 네이티브 전체화면 Space: 메뉴바 '항상 보기' 설정이면 전체화면 창이 메뉴바 아래(y+30)에서
+            //    시작해 아래 기하 판정에 안 걸린다 → Space 정보(소유 PID·창 번호)로 직접 판정한다.
+            if let fs = fsSpaces[displayID] {
+                let info = infoList.first { ($0[kCGWindowNumber as String] as? NSNumber)?.uint32Value == fs.windowID }
+                let owner = info?[kCGWindowOwnerName as String] as? String
+                    ?? NSRunningApplication(processIdentifier: fs.pid)?.localizedName ?? ""
+                if !excludedOwners.contains(owner) {
+                    scan.fullscreenOwners[displayID] = owner
+                    if playingPIDs.contains(fs.pid) {
+                        scan.videoFullscreensDirect.insert(displayID)
+                    }
+                    continue
+                }
+            }
+
+            // 2) 기하 판정: 비네이티브 전체화면(창이 화면을 통째로 덮는 플레이어·게임), 전체화면 전환 애니메이션.
             let screenFrameTop = topLeftFrame(of: screen)   // CGWindow 좌표계(top-left origin)
             let topInset = screen.safeAreaInsets.top         // 노치/메뉴바 높이 (외장 0, 맥북 노치 32)
 
@@ -64,6 +82,50 @@ enum FullscreenDetector {
 
         dbg("playingPIDs=\(playingPIDs.sorted()) full=\(scan.fullscreenOwners.map { "d\($0.key):\($0.value)" }.sorted()) videoFSDirect=\(scan.videoFullscreensDirect.sorted())")
         return scan
+    }
+
+    // MARK: - 네이티브 전체화면 Space (CoreGraphics 비공개 API, dlsym 로 로드 → 없으면 기하 판정만 사용)
+
+    private typealias CGSMainConnectionIDFn = @convention(c) () -> Int32
+    private typealias CGSCopyManagedDisplaySpacesFn = @convention(c) (Int32) -> Unmanaged<CFArray>?
+
+    private static let cgsMainConnectionID: CGSMainConnectionIDFn? =
+        dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGSMainConnectionID")   // RTLD_DEFAULT
+            .map { unsafeBitCast($0, to: CGSMainConnectionIDFn.self) }
+    private static let cgsCopyManagedDisplaySpaces: CGSCopyManagedDisplaySpacesFn? =
+        dlsym(UnsafeMutableRawPointer(bitPattern: -2), "CGSCopyManagedDisplaySpaces")
+            .map { unsafeBitCast($0, to: CGSCopyManagedDisplaySpacesFn.self) }
+
+    private static let fullscreenSpaceType = 4
+
+    /// 현재 Space 가 네이티브 전체화면인 디스플레이 → (전체화면 앱 PID, 전체화면 창 번호).
+    /// Split View(두 창 타일)는 fs_wid 가 없으므로 제외되고 기하 판정으로 넘어간다.
+    private static func nativeFullscreenSpaces() -> [CGDirectDisplayID: (pid: pid_t, windowID: UInt32)] {
+        guard let mainConn = cgsMainConnectionID, let copySpaces = cgsCopyManagedDisplaySpaces,
+              let displays = copySpaces(mainConn())?.takeRetainedValue() as? [[String: Any]] else {
+            return [:]
+        }
+
+        var uuidToID: [String: CGDirectDisplayID] = [:]
+        for screen in NSScreen.screens {
+            guard let id = screen.displayID,
+                  let uuid = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue(),
+                  let str = CFUUIDCreateString(nil, uuid) as String? else { continue }
+            uuidToID[str.uppercased()] = id
+        }
+
+        var result: [CGDirectDisplayID: (pid: pid_t, windowID: UInt32)] = [:]
+        for display in displays {
+            guard let ident = display["Display Identifier"] as? String,
+                  let current = display["Current Space"] as? [String: Any],
+                  (current["type"] as? NSNumber)?.intValue == fullscreenSpaceType,
+                  let pid = (current["pid"] as? NSNumber)?.int32Value,
+                  let wid = (current["fs_wid"] as? NSNumber)?.uint32Value else { continue }
+            // "Displays have separate Spaces" 꺼짐이면 식별자가 "Main".
+            let displayID = ident == "Main" ? CGMainDisplayID() : uuidToID[ident.uppercased()]
+            if let displayID { result[displayID] = (pid, wid) }
+        }
+        return result
     }
 
     /// 디스플레이가 꺼지지 않게 막는 assertion(= 영상 재생 신호)을 가진 프로세스 PID 집합.
